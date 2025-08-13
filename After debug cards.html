@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+/* Card Component Styles */
+.card {
+width: 300px;
+margin: auto;
+background-color: #fff;
+box-shadow: 0 0 10px #ccc;
+padding: 20px;
+text-align: left;
+border-radius: 8px;
+}
+
+.card-title {
+font-size: 22px;
+font-weight: bold;
+margin-bottom: 10px;
+}
+
+.card-price {
+font-size: 18px;
+color: green;
+margin-bottom: 15px;
+}
+
+.card-features {
+list-style: none;
+padding-left: 0;
+margin-bottom: 20px;
+}
+
+.card-features li {
+padding: 8px 0;
+border-bottom: 1px solid #eee;
+}
+
+.card-features li:last-child {
+border-bottom: none;
+}
+
+.card-btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+border-radius: 4px;
+cursor: pointer;
+width: 100%;
+}
+
+.card-btn:hover {
+background: darkblue;
+}
+
+/* Container for multiple cards */
+.cards-container {
+display: flex;
+justify-content: center;
+gap: 20px;
+flex-wrap: wrap;
+padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="cards-container">
+<!-- Card Component Usage -->
+<div class="card">
+<h2 class="card-title">Basic Plan</h2>
+<p class="card-price">₦900.99 /month</p>
+<ul class="card-features">
+<li>1 GB Storage</li>
+<li>Basic Support</li>
+<li>All Core Features</li>
+</ul>
+<button class="card-btn">Start Trial</button>
+</div>
+
+<!-- Example of another card using the same component -->
+<div class="card">
+<h2 class="card-title">Pro Plan</h2>
+<p class="card-price">₦1,900.99 /month</p>
+<ul class="card-features">
+<li>10 GB Storage</li>
+<li>Priority Support</li>
+<li>Advanced Features</li>
+<li>API Access</li>
+</ul>
+<button class="card-btn">Get Started</button>
+</div>
+
+<!-- Example of a third card -->
+<div class="card">
+<h2 class="card-title">Enterprise Plan</h2>
+<p class="card-price">₦4,900.99 /month</p>
+<ul class="card-features">
+<li>Unlimited Storage</li>
+<li>24/7 Support</li>
+<li>All Features</li>
+<li>Custom Integrations</li>
+<li>Dedicated Manager</li>
+</ul>
+<button class="card-btn">Contact Sales</button>
+</div>
+</div>
+
+<script>
+// JavaScript function to create card components dynamically
+function createCard(title, price, features, buttonText) {
+const card = document.createElement('div');
+card.className = 'card';
+
+const titleElement = document.createElement('h2');
+titleElement.className = 'card-title';
+titleElement.textContent = title;
+
+const priceElement = document.createElement('p');
+priceElement.className = 'card-price';
+priceElement.textContent = price;
+
+const featuresList = document.createElement('ul');
+featuresList.className = 'card-features';
+
+features.forEach(feature => {
+const li = document.createElement('li');
+li.textContent = feature;
+featuresList.appendChild(li);
+});
+
+const button = document.createElement('button');
+button.className = 'card-btn';
+button.textContent = buttonText;
+
+card.appendChild(titleElement);
+card.appendChild(priceElement);
+card.appendChild(featuresList);
+card.appendChild(button);
+
+return card;
+}
+
+// Example usage of the createCard function
+// const newCard = createCard(
+//     "Custom Plan",
+//     "$29.99 /month",
+//     ["5 GB Storage", "Email Support", "Premium Features"],
+//     "Choose Plan"
+// );
+// document.querySelector('.cards-container').appendChild(newCard);
+</script>
+
+</body>
+</html>

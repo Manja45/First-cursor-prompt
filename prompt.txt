@@ -1,0 +1,3 @@
+identify and fix layout bugs.
+
+Refactor into a reusable component like Card(title, price, features).
